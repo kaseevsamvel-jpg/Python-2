@@ -14,9 +14,14 @@ class Pet(object):
         self.boredom = boredom
         Pet.total += 1
 
+    # ЗАДАЧА 2: Спеціальний метод для виводу стану об'єкта через print(pet)
+    def __str__(self):
+        return f"Секретна інфа -> Ім'я: {self.name} | Голод: {self.hunger} | Нудьга: {self.boredom}"
+
     def _pass_time(self):
         self.hunger += 1
         self.boredom += 1
+
     @property
     def mood(self):
         unhappiness = self.hunger + self.boredom
@@ -33,6 +38,7 @@ class Pet(object):
     @property
     def name(self):
         return self._name
+
     @name.setter
     def name(self, new_name):
         if new_name == "":
@@ -46,6 +52,7 @@ class Pet(object):
               ",і зараз я почуваюся", self.mood)
         self._pass_time()
     
+    # ЗАДАЧА 1: Параметр food вже був у твоєму початковому коді (за замовчуванням 4)
     def eat(self, food = 4):
         print("Мррр... Дякую!")
         self.hunger -= food
@@ -53,6 +60,7 @@ class Pet(object):
             self.hunger = 0
         self._pass_time()
     
+    # ЗАДАЧА 1: Параметр fun також вже був підготовлений (за замовчуванням 4)
     def play(self, fun = 4):
         print("Уііі!")
         self.boredom -= fun
@@ -86,13 +94,19 @@ def main():
         elif choice == "1":
             pet.talk()
 
-        # погодувати звірятко
+        # ЗАДАЧА 1: Запитуємо кількість їжі та передаємо в метод
         elif choice == "2":
-            pet.eat()
+            food_amount = int(input("Скільки їжі дати звірятку? "))
+            pet.eat(food_amount)
 
-        # пограти зі звірятком
+        # ЗАДАЧА 1: Запитуємо час гри та передаємо в метод
         elif choice == "3":
-            pet.play()
+            play_time = int(input("Скільки часу грати зі звірятком? "))
+            pet.play(play_time)
+
+        # ЗАДАЧА 2: Секретний пункт меню ("чорний хід")
+        elif choice == "admin":
+            print(pet)
 
         # незрозуміле введення користувача
         else:
